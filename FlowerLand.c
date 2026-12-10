@@ -18,6 +18,23 @@ char bar[64] = "polybar";
 char wallpaper[256] = "";
 char FileMgr[256] = "thunar";
 
+int first_run(void)
+{
+    char path[512];
+
+    snprintf(path, sizeof(path),
+             "%s/.config/FlowerLand/config", getenv("HOME"));
+
+    if (access(path, F_OK) != 0) {
+        int result = system("./intro");
+
+        if (result != 0)
+            return 1;
+    }
+
+    return 0;
+}
+
 void tile(Display *dpy, int screen, Window windows[], int window_count)
 {
     int width = DisplayWidth(dpy, screen);
@@ -71,6 +88,9 @@ int main(void)
     XWindowAttributes attr;
     XButtonEvent start;
     XEvent ev;
+    
+        if (first_run() !=0)
+            return 1;
 
         load_config();
 
